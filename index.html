@@ -310,7 +310,17 @@
      
       <!-- Вкладка 3: Личность -->
       <section id="personality" class="tab-panel">
-        <h2>Принцип и манера поведения</h2>
+        
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(212, 175, 55, 0.2);">
+          <h2 style="margin: 0;">Голос:</h2>
+          <button id="voice-btn" onclick="toggleVoice()" style="background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); color: var(--gold); font-family: 'Montserrat', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; padding: 9px 18px; border-radius: 4px; cursor: pointer; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px;">
+            <span id="voice-icon">▶</span>
+            <span id="voice-text">Прослушать</span>
+          </button>
+          <audio id="voice-audio" src="Voice.mp3" onended="resetVoice()"></audio>
+        </div>
+       
+       <h2>Принцип и манера поведения</h2>
         <p>Его жизненное кредо просто и непреклонно: «Живи и празднуй с теми, кого ставишь вровень с собой, ко всем остальным испытывай ровное равнодушие».</p>
         <p>Внешняя учтивость Кецетлисэля — это не дружелюбие и не попытка понравиться, а дань благородному воспитанию: опуститься до грубости, крика или спора с недостойным означает уронить собственное достоинство. За мягкой речью, негромким голосом и безупречными манерами скрывается холодная отстранённость бывшего пленника. Он мало говорит, предпочитает наблюдать и никогда не подпускает людей близко — но если признал в ком-то равного по духу и чести, становится верным союзником, чьё слово надёжно. Именно заточение сыграло большую роль в его поведении: он до сих пор помнит, что именно молчание спасало его от большинства проблем. Но он всё такой же живой эльф. Нельзя просто взять и выжечь из кого-то чувства и эмоции. Ему не чужды сострадание и веселье, он не забыл про смех, и даже самые незаметные бытовые мелочи не перестали радовать его. Он лишь забыл, как выражать свою радость.</p>
 
@@ -377,6 +387,25 @@
       buttons.forEach(b => b.classList.remove('active'));
       document.getElementById(tabName).classList.add('active');
       evt.currentTarget.classList.add('active');
+    }
+
+       function toggleVoice() {
+      const audio = document.getElementById('voice-audio');
+      const icon = document.getElementById('voice-icon');
+      const text = document.getElementById('voice-text');
+      if (audio.paused) {
+        audio.play();
+        icon.textContent = '❚❚';
+        text.textContent = 'Пауза';
+      } else {
+        audio.pause();
+        resetVoice();
+      }
+    }
+
+    function resetVoice() {
+      document.getElementById('voice-icon').textContent = '▶';
+      document.getElementById('voice-text').textContent = 'Прослушать';
     }
   </script>
 </body>
