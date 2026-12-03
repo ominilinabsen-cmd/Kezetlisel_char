@@ -446,5 +446,59 @@
       document.getElementById('voice-text').textContent = 'Прослушать';
     }
   </script>
+
+  <audio id="bgm-audio" src="Kezetlisel.mp3" autoplay loop></audio>
+
+  <script>
+    const bgm = document.getElementById('bgm-audio');
+    const voiceEl = document.getElementById('voice-audio');
+    bgm.volume = 0.35;
+    let bgmPausedForVoice = false;
+
+    function tryStartBgm() {
+      if (!bgmPausedForVoice && !document.hidden) {
+        bgm.play().catch(() => {
+          document.addEventListener('click', function unlockAudio() {
+            if (!bgmPausedForVoice && !document.hidden) {
+              bgm.play();
+            }
+          }, { once: true });
+        });
+      }
+    }
+
+    // Автозапуск при открытии и возврате на страницу
+    window.addEventListener('pageshow', tryStartBgm);
+
+    // Остановка при переходе на другую страницу или вкладку
+    window.addEventListener('pagehide', () => { bgm.pause(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        bgm.pause();
+      } else {
+        tryStartBgm();
+      }
+    });
+
+    // Пауза при запуске голоса и продолжение после его окончания
+    if (voiceEl) {
+      voiceEl.addEventListener('play', () => {
+        if (!bgm.paused) {
+          bgmPausedForVoice = true;
+          bgm.pause();
+        }
+      });
+      const resumeAfterVoice = () => {
+        if (bgmPausedForVoice) {
+          bgmPausedForVoice = false;
+          if (!document.hidden) {
+            bgm.play();
+          }
+        }
+      };
+      voiceEl.addEventListener('ended', resumeAfterVoice);
+      voiceEl.addEventListener('pause', resumeAfterVoice);
+    }
+  </script>
 </body>
 </html>
