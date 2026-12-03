@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Досье персонажа | Минтра Дре'Мират</title>
+  <style>
+    :root {
+      --bg-dark: #07050a;
+      --bg-panel: #0e0a14;
+      --bg-card: #130e1c;
+      --accent-purple: #9d4edd;
+      --accent-silver: #d8c8e8;
+      --text-main: #e2dce8;
+      --text-muted: #988ca6;
+      --border-color: rgba(157, 78, 221, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      line-height: 1.75;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 20px;
+      position: sticky;
+      top: 30px;
+    }
+
+    .portrait-frame {
+      border: 1px solid rgba(199, 125, 255, 0.4);
+      padding: 6px;
+      background: #050308;
+      margin-bottom: 20px;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background-color: #000;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-silver);
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 22px;
+      text-align: center;
+      padding: 10px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-silver);
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      background: rgba(90, 24, 154, 0.15);
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(157, 78, 221, 0.28);
+      border-color: var(--accent-purple);
+      color: #fff;
+    }
+
+    .main-content {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 36px 42px;
+    }
+
+    .header-subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-purple);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #f3ecfa;
+      letter-spacing: 0.03em;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #d8b4f8;
+      margin: 28px 0 12px;
+      font-weight: 600;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    em {
+      color: #d8b4f8;
+      font-style: italic;
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+      .main-content {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="portrait-frame">
+        <img src="minthra.png" alt="Портрет Минтры Дре'Мират">
+      </div>
+
+      <div class="meta-list">
+        <div class="meta-item">
+          <span class="meta-label">Народ</span>
+          <span class="meta-value">Илиитири (Дроу)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Призвание</span>
+          <span class="meta-value">Жрица Ллос</span>
+        </div>
+      </div>
+
+      <a href="index.html" class="back-link">← К досье Кецетлисэля</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="header-subtitle">Досье персонажа • Drow</div>
+      <h1>Минтра Дре’Мират</h1>
+
+      <h2>Принцип и манера поведения</h2>
+      <p>Её жизненное кредо вбито в неё с колыбели в залах Арах-Тинилис: <em>«Слабость — это приговор; покажи врагу трещину в броне, и он вонзит в неё клинок»</em>.</p>
+      <p>На глазах Минтра — эталонная дочь Мензоберранзана: холодная, язвительная, высокомерная жрица Ллос, привыкшая повелевать одним движением брови или ударом змеиной плети. Она мастерски плетёт интриги, умеет вовремя подставить соперницу и улыбнуться в лицо той, кого завтра отправит на алтарь Паучьей Королевы. Однако за запертыми дверями её покоев эта тяжёлая маска спадает. Там она превращается в уставшую от вечной войны, по-детски капризную и одинокую женщину, которой жизненно необходимо хоть на час перестать держать оборону.</p>
+
+      <h2>Цель и амбиции</h2>
+      <p>Как третья дочь знатного Дома Дре’Мират, Минтра с детства знала, что не унаследует титул матроны, если не проложит себе путь по головам старших сестёр. Её главная цель — выживание и власть в беспощадной иерархии Подземья. Она стремится укрепить собственное влияние при дворе и доказать Паучьей Королеве свою силу — но в глубине души её амбиции продиктованы не столько фанатизмом, сколько животным страхом оказаться на самом дне или закончить жизнь в облике безумного драука.</p>
+
+      <h2>Привязанность</h2>
+      <p>Сама Минтра никогда не назвала бы это чувство любовью — в её языке просто нет слова для такого безумия. Для неё Кецетлисэль был «редкой вещью», диковинной игрушкой с поверхности, рядом с которой впервые в жизни можно было не бояться удара в спину. Он стал её единственной отдушиной, живым тайником, которому она доверила свои страхи и слабости. Когда в хаосе войны Домов он исчез, она испытала не просто гнев хозяйки, потерявшей имущество, а острую, жгучую пустоту — словно у ребёнка отняли игрушку.</p>
+
+      <h2>Слабость и главная тайна</h2>
+      <p>Минтра уязвима именно там, где жрица Ллос не имеет права чувствовать: её многолетняя близость с рабом <em>ар-тел-квессир</em> и то, что она позволила ему сбежать (или не сумела удержать), в глазах сестёр и Паучьей Королевы — непростительная слабость и почти ересь. Если в Мензоберранзане или среди врагов Дома всплывёт правда о том, что она открывала душу наземному эльфу, это будет стоить ей статуса, благосклонности богини и жизни.</p>
+    </main>
+  </div>
+
+</body>
+</html>
