@@ -6,7 +6,7 @@
   <title>Досье персонажа | Минтра Дре’Мират</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #07050b;
@@ -29,27 +29,29 @@
       background-color: var(--bg-dark);
       background-image: radial-gradient(circle at 20% 15%, rgba(88, 28, 135, 0.16) 0%, transparent 50%);
       color: var(--text-main);
-      font-family: 'PT Serif', Georgia, serif;
-      line-height: 1.75;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.65;
       min-height: 100vh;
       padding: 40px 24px;
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 40px;
+      grid-template-columns: 380px 1fr;
+      gap: 36px;
       align-items: start;
     }
 
-    /* Левая карточка 1-в-1 как на скриншоте */
+    /* Левая карточка */
     .sidebar {
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       position: sticky;
       top: 30px;
     }
@@ -73,34 +75,31 @@
       display: flex;
       flex-direction: column;
       padding: 0 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.06em;
     }
 
     .meta-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 12px 0;
-      border-top: 1px solid var(--border-color);
+      padding: 8px 4px;
+      border-top: 1px solid rgba(168, 85, 247, 0.15);
       gap: 12px;
     }
 
     .meta-row:first-child {
       border-top: none;
-      padding-top: 4px;
     }
 
     .meta-label {
-      font-family: 'PT Serif', Georgia, serif;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--text-muted);
+      text-transform: uppercase;
     }
 
     .meta-value {
-      font-family: 'PT Serif', Georgia, serif;
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--accent-lavender);
       text-align: right;
     }
@@ -110,35 +109,36 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 36px 44px;
+      padding: 36px 42px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
     .archive-label {
-      font-size: 0.8rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.25em;
       color: var(--accent-purple);
       margin-bottom: 6px;
     }
 
     h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.6rem;
+      font-family: 'Cinzel', serif;
+      font-size: 36px;
       font-weight: 700;
-      color: #f3e8ff;
-      letter-spacing: 0.02em;
-      margin-bottom: 28px;
-      padding-bottom: 16px;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      margin-bottom: 26px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border-color);
     }
 
     h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.7rem;
-      font-weight: 600;
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 500;
       color: var(--accent-lavender);
-      margin: 28px 0 12px;
-      letter-spacing: 0.02em;
+      margin: 24px 0 12px;
     }
 
     h2:first-of-type {
@@ -146,8 +146,9 @@
     }
 
     p {
-      font-size: 1.02rem;
-      margin-bottom: 16px;
+      font-size: 19px;
+      margin-bottom: 18px;
+      text-align: justify;
       color: var(--text-main);
     }
 
@@ -166,7 +167,7 @@
       }
       .sidebar {
         position: static;
-        max-width: 340px;
+        max-width: 420px;
         margin: 0 auto;
       }
       .main-content {
@@ -174,6 +175,7 @@
       }
     }
   </style>
+
 </head>
 <body>
 
