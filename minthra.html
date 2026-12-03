@@ -199,13 +199,12 @@
       <div class="archive-label">Архив • Хроники персонажа</div>
       <h1>Минтра Дре’Мират</h1>
         
-      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(212, 175, 55, 0.2);">
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(212, 175, 55, 0.2);">
           <h2 style="margin: 0;">Голос:</h2>
           <button id="voice-btn" onclick="toggleVoice()" style="background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); color: var(--gold); font-family: 'Montserrat', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; padding: 9px 18px; border-radius: 4px; cursor: pointer; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px;">
             <span id="voice-icon">▶</span>
             <span id="voice-text">Прослушать</span>
           </button>
-          <span style="font-size: 15px; font-style: italic; color: var(--text-muted);">«Чую, приближаются добрые вести».</span>
           <audio id="voice-audio" src="minthra_voice.mp3" onended="resetVoice()"></audio>
         </div>
 
