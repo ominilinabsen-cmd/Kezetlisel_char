@@ -198,6 +198,16 @@
     <main class="main-content">
       <div class="archive-label">Архив • Хроники персонажа</div>
       <h1>Минтра Дре’Мират</h1>
+        
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(212, 175, 55, 0.2);">
+          <h2 style="margin: 0;">Голос:</h2>
+          <button id="voice-btn" onclick="toggleVoice()" style="background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); color: var(--gold); font-family: 'Montserrat', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; padding: 9px 18px; border-radius: 4px; cursor: pointer; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px;">
+            <span id="voice-icon">▶</span>
+            <span id="voice-text">Прослушать</span>
+          </button>
+          <span style="font-size: 15px; font-style: italic; color: var(--text-muted);">«Чую, приближаются добрые вести».</span>
+          <audio id="voice-audio" src="minthra_voice.mp3" onended="resetVoice()"></audio>
+        </div>
 
       <h2>Принцип и манера поведения</h2>
       <p>Её жизненное кредо вбито в неё с колыбели в залах Арах-Тинилис: <em>«Слабость — это приговор; покажи врагу трещину в броне, и он вонзит в неё клинок»</em>.</p>
@@ -213,6 +223,27 @@
       <p>Минтра уязвима именно там, где жрица Ллос не имеет права чувствовать: её многолетняя близость с рабом <em>ар-тел-квессир</em> и то, что она позволила ему сбежать (или не сумела удержать), в глазах сестёр и Паучьей Королевы — непростительная слабость и почти ересь. Если в Мензоберранзане или среди врагов Дома всплывёт правда о том, что она открывала душу наземному эльфу, это будет стоить ей статуса, благосклонности богини и жизни.</p>
     </main>
   </div>
+  
+  <script>
+    function toggleVoice() {
+      const audio = document.getElementById('voice-audio');
+      const icon = document.getElementById('voice-icon');
+      const text = document.getElementById('voice-text');
+      if (audio.paused) {
+        audio.play();
+        icon.textContent = '❚❚';
+        text.textContent = 'Пауза';
+      } else {
+        audio.pause();
+        resetVoice();
+      }
+    }
 
+    function resetVoice() {
+      document.getElementById('voice-icon').textContent = '▶';
+      document.getElementById('voice-text').textContent = 'Прослушать';
+    }
+  </script>
+  
 </body>
 </html>
